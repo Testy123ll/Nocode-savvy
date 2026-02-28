@@ -1,26 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   STITCH DESIGN SYSTEM — No Code Savvy
+   Project ID: 948310094304620939
+   DESIGN.md spec: Inter font, Electric Blue #0d59f2,
+   Deep Space Slate dark mode, glassmorphism components
+   ============================================================ */
+
+@theme {
+  /* Brand Colors */
+  --color-primary:          #0d59f2;
+  --color-primary-hover:    #0b4fd6;
+
+  /* Backgrounds */
+  --color-background-light: #f5f6f8;
+  --color-background-dark:  #101622;  /* Deep Space Slate from DESIGN.md */
+
+  /* Component backgrounds */
+  --color-slate-card:       #1e293b;
+  --color-slate-950:        #020617;
+
+  /* Typography */
+  --font-display: 'Inter', sans-serif;
+  --font-sans:    'Inter', sans-serif;
+
+  /* Border Radius (Stitch: ROUND_EIGHT) */
+  --radius-sm:  0.25rem;
+  --radius:     0.5rem;   /* 8px */
+  --radius-lg:  0.75rem;
+  --radius-xl:  1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@layer utilities {
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Glassmorphism — Stitch spec */
+  .glass {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  /* Electric Blue glow — Stitch primary button effect */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(13, 89, 242, 0.4);
+  }
+
+  .glow-primary-lg {
+    box-shadow: 0 0 40px rgba(13, 89, 242, 0.3), 0 0 80px rgba(13, 89, 242, 0.15);
+  }
+
+  /* Typography utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Stitch: dense headlines */
+  .heading-display {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* Stitch: uppercase technical labels */
+  .label-tech {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background-light);
+    color: theme(colors.slate.900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    background-color: var(--color-background-dark);
+    color: theme(colors.slate.100);
+  }
+
+  /* Responsive images */
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Focus outline accessibility */
+  :focus-visible {
+    outline: 2px solid #0d59f2;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ============================================================
+   STITCH LOOP — Animated gradient background orb
+   (matches the original site's hero glow blobs)
+   ============================================================ */
+@keyframes stitch-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%       { opacity: 0.25; transform: scale(1.1); }
+}
+
+.stitch-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: stitch-pulse 6s ease-in-out infinite;
+}
+
+.stitch-orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #0d59f2 0%, transparent 70%);
+  animation-delay: 0s;
+}
+
+.stitch-orb-2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+  animation-delay: 2s;
+}
+
+/* ============================================================
+   RESPONSIVE HELPERS
+   ============================================================ */
+@layer utilities {
+  /* Make sure section padding scales down on mobile */
+  .section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  /* Responsive grid for portfolio cards */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
 }
